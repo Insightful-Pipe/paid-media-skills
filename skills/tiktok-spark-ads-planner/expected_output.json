@@ -754,7 +754,7 @@
     "ad_groups": [
       {
         "name": "Spark | Purchases | US 25-44 | 2026-11-02",
-        "campaign": "Prospecting | Purchases (1800000000000000101)",
+        "campaign": "Prospecting | Purchases (1800000000000000101), a Smart+ campaign",
         "optimization_goal": "CONVERT",
         "optimization_event": "SHOPPING",
         "audience": "United States, ages 25 to 44, gender unlimited, no interest targeting",
@@ -830,10 +830,11 @@
   },
   "payloads": {
     "status": "not run: drafted for confirmation; the connector creates them disabled",
-    "adgroup_create": {
+    "smart_plus_adgroup_create": {
       "status": "not run",
+      "note": "Times are in UTC: 2026-11-02 00:00 to 2026-11-15 23:59:59 in America/New_York.",
       "body": {
-        "action": "adgroup_create",
+        "action": "smart_plus_adgroup_create",
         "advertiser_id": "7000000000000000042",
         "campaign_id": "1800000000000000101",
         "adgroup_name": "Spark | Purchases | US 25-44 | 2026-11-02",
@@ -842,19 +843,21 @@
         "placements": [
           "PLACEMENT_TIKTOK"
         ],
-        "location_ids": [
-          "6252001"
-        ],
-        "age_groups": [
-          "AGE_25_34",
-          "AGE_35_44"
-        ],
-        "gender": "GENDER_UNLIMITED",
+        "targeting_optimization_mode": "MANUAL",
+        "targeting_spec": {
+          "location_ids": [
+            "6252001"
+          ],
+          "age_groups": [
+            "AGE_25_34",
+            "AGE_35_44"
+          ]
+        },
         "budget_mode": "BUDGET_MODE_DAY",
         "budget": 100,
         "schedule_type": "SCHEDULE_START_END",
-        "schedule_start_time": "2026-11-02 00:00:00",
-        "schedule_end_time": "2026-11-15 23:59:59",
+        "schedule_start_time": "2026-11-02 05:00:00",
+        "schedule_end_time": "2026-11-16 04:59:59",
         "optimization_goal": "CONVERT",
         "optimization_event": "SHOPPING",
         "pixel_id": "7000000000000000777",
@@ -862,105 +865,145 @@
         "bid_type": "BID_TYPE_NO_BID"
       }
     },
-    "ad_create": [
+    "smart_plus_ad_create": [
       {
         "status": "not run",
         "waits_on": null,
         "body": {
-          "action": "ad_create",
+          "action": "smart_plus_ad_create",
           "advertiser_id": "7000000000000000042",
-          "adgroup_id": "<adgroup_id returned by adgroup_create>",
-          "creatives": [
+          "adgroup_id": "<adgroup_id returned by smart_plus_adgroup_create>",
+          "ad_name": "Spark | own | How we pour a three-wick candle",
+          "creative_list": [
             {
-              "ad_name": "Spark | own | How we pour a three-wick candle",
-              "ad_format": "SINGLE_VIDEO",
-              "identity_type": "TT_USER",
-              "identity_id": "a1b2c3d4-0000-4000-8000-00000000c0de",
-              "tiktok_item_id": "7430000000000001002",
-              "call_to_action": "SHOP_NOW",
+              "creative_info": {
+                "ad_format": "SINGLE_VIDEO",
+                "identity_type": "TT_USER",
+                "identity_id": "a1b2c3d4-0000-4000-8000-00000000c0de",
+                "tiktok_item_id": "7430000000000001002"
+              }
+            }
+          ],
+          "landing_page_url_list": [
+            {
               "landing_page_url": "https://www.lumenandwick.example/collections/autumn"
             }
-          ]
+          ],
+          "ad_configuration": {
+            "call_to_action_id": "7300000000000000888"
+          }
         }
       },
       {
         "status": "not run",
         "waits_on": null,
         "body": {
-          "action": "ad_create",
+          "action": "smart_plus_ad_create",
           "advertiser_id": "7000000000000000042",
-          "adgroup_id": "<adgroup_id returned by adgroup_create>",
-          "creatives": [
+          "adgroup_id": "<adgroup_id returned by smart_plus_adgroup_create>",
+          "ad_name": "Spark | own | Candle care: trim your wick to s",
+          "creative_list": [
             {
-              "ad_name": "Spark | own | Candle care: trim your wick to s",
-              "ad_format": "SINGLE_VIDEO",
-              "identity_type": "TT_USER",
-              "identity_id": "a1b2c3d4-0000-4000-8000-00000000c0de",
-              "tiktok_item_id": "7430000000000001003",
-              "call_to_action": "SHOP_NOW",
+              "creative_info": {
+                "ad_format": "SINGLE_VIDEO",
+                "identity_type": "TT_USER",
+                "identity_id": "a1b2c3d4-0000-4000-8000-00000000c0de",
+                "tiktok_item_id": "7430000000000001003"
+              }
+            }
+          ],
+          "landing_page_url_list": [
+            {
               "landing_page_url": "https://www.lumenandwick.example/collections/autumn"
             }
-          ]
+          ],
+          "ad_configuration": {
+            "call_to_action_id": "7300000000000000888"
+          }
         }
       },
       {
         "status": "not run",
         "waits_on": null,
         "body": {
-          "action": "ad_create",
+          "action": "smart_plus_ad_create",
           "advertiser_id": "7000000000000000042",
-          "adgroup_id": "<adgroup_id returned by adgroup_create>",
-          "creatives": [
+          "adgroup_id": "<adgroup_id returned by smart_plus_adgroup_create>",
+          "ad_name": "Spark | own | Rating our scents with my mum, b",
+          "creative_list": [
             {
-              "ad_name": "Spark | own | Rating our scents with my mum, b",
-              "ad_format": "SINGLE_VIDEO",
-              "identity_type": "TT_USER",
-              "identity_id": "a1b2c3d4-0000-4000-8000-00000000c0de",
-              "tiktok_item_id": "7430000000000001005",
-              "call_to_action": "SHOP_NOW",
+              "creative_info": {
+                "ad_format": "SINGLE_VIDEO",
+                "identity_type": "TT_USER",
+                "identity_id": "a1b2c3d4-0000-4000-8000-00000000c0de",
+                "tiktok_item_id": "7430000000000001005"
+              }
+            }
+          ],
+          "landing_page_url_list": [
+            {
               "landing_page_url": "https://www.lumenandwick.example/collections/autumn"
             }
-          ]
+          ],
+          "ad_configuration": {
+            "call_to_action_id": "7300000000000000888"
+          }
         }
       },
       {
         "status": "not run",
         "waits_on": "Waits on code ...Lw7Tz4: redeem it in TikTok Ads Manager's TikTok posts library first.",
         "body": {
-          "action": "ad_create",
+          "action": "smart_plus_ad_create",
           "advertiser_id": "7000000000000000042",
-          "adgroup_id": "<adgroup_id returned by adgroup_create>",
-          "creatives": [
+          "adgroup_id": "<adgroup_id returned by smart_plus_adgroup_create>",
+          "ad_name": "Spark | @example_creator_a | I tested 5 autumn candles so you",
+          "creative_list": [
             {
-              "ad_name": "Spark | @example_creator_a | I tested 5 autumn candles so you",
-              "ad_format": "SINGLE_VIDEO",
-              "identity_type": "AUTH_CODE",
-              "identity_id": "<identity_id once the code is redeemed in TikTok Ads Manager>",
-              "tiktok_item_id": "7430000000000200001",
-              "call_to_action": "SHOP_NOW",
+              "creative_info": {
+                "ad_format": "SINGLE_VIDEO",
+                "identity_type": "AUTH_CODE",
+                "identity_id": "<identity_id once the code is redeemed in TikTok Ads Manager>",
+                "tiktok_item_id": "7430000000000200001"
+              }
+            }
+          ],
+          "landing_page_url_list": [
+            {
               "landing_page_url": "https://www.lumenandwick.example/collections/autumn"
             }
-          ]
+          ],
+          "ad_configuration": {
+            "call_to_action_id": "7300000000000000888"
+          }
         }
       },
       {
         "status": "not run",
         "waits_on": null,
         "body": {
-          "action": "ad_create",
+          "action": "smart_plus_ad_create",
           "advertiser_id": "7000000000000000042",
-          "adgroup_id": "<adgroup_id returned by adgroup_create>",
-          "creatives": [
+          "adgroup_id": "<adgroup_id returned by smart_plus_adgroup_create>",
+          "ad_name": "Spark | own | 3 candles that make a small room",
+          "creative_list": [
             {
-              "ad_name": "Spark | own | 3 candles that make a small room",
-              "ad_format": "SINGLE_VIDEO",
-              "identity_type": "TT_USER",
-              "identity_id": "a1b2c3d4-0000-4000-8000-00000000c0de",
-              "tiktok_item_id": "7430000000000001009",
-              "call_to_action": "SHOP_NOW",
+              "creative_info": {
+                "ad_format": "SINGLE_VIDEO",
+                "identity_type": "TT_USER",
+                "identity_id": "a1b2c3d4-0000-4000-8000-00000000c0de",
+                "tiktok_item_id": "7430000000000001009"
+              }
+            }
+          ],
+          "landing_page_url_list": [
+            {
               "landing_page_url": "https://www.lumenandwick.example/collections/autumn"
             }
-          ]
+          ],
+          "ad_configuration": {
+            "call_to_action_id": "7300000000000000888"
+          }
         }
       }
     ]

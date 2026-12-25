@@ -380,7 +380,7 @@
       "If Snapchat refuses the ad squad without bid_micro, what is the most you would pay per sign-up? I'd put it in bid_micro and retry step 2 only.",
       "The creative uses the Public Profile already on your live creatives (9f0f11e0-0000-4000-8000-000000000001). Say if you want a different profile."
     ],
-    "if_a_step_is_refused": "I stop at that step, quote the error and report what was created. Everything created is paused, so it spends nothing; this connection can't delete, so leftovers are removed in Snapchat Ads Manager.",
+    "if_a_step_is_refused": "I stop at that step, quote the error and report what was created. Everything created is paused, so it spends nothing; this skill doesn't delete, so leftovers are removed in Snapchat Ads Manager.",
     "payloads": [
       {
         "step": 1,

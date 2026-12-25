@@ -33,7 +33,7 @@ Hey Claude, I just added the "tiktok-spark-ads-planner" skill. Here's my TikTok 
 
 ## What it can change for you
 
-With your yes on the exact payloads, it can create the Spark campaign (only if you have no fitting one), the ad group and the ads. TikTok Ads creates them disabled; you review and switch them on in TikTok Ads Manager. A creator's code has to be redeemed in TikTok Ads Manager first, because the connector has no call for it.
+With your yes on the exact payloads, it can create the Spark campaign (only if you have no fitting one), the ad group and the ads. Sales, lead and app install campaigns are built as Smart+, which TikTok has to allow on your account. TikTok Ads creates them disabled; you review and switch them on in TikTok Ads Manager. A creator's code has to be redeemed in TikTok Ads Manager first, because the connector has no call for it.
 
 ## Tips
 

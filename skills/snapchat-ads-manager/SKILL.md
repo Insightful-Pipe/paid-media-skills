@@ -215,7 +215,7 @@ When the user gives a brief (goal, audience, budget, landing page, dates), draft
 5. **Profile.** Snapchat requires `profile_properties.profile_id` on a creative, and `brand_name` becomes optional once a profile is attached. Copy the `profile_id` from a `get_creatives` row. If no creative has one, ask the user for their Public Profile id (Snapchat Ads Manager, under the brand's Public Profile) before drafting; never send a creative without it.
 6. **Bid.** Copy the live squad's `bid_strategy`. With `AUTO_BID`, leave `bid_micro` out when the account's own AUTO_BID squads have none, and say so. Before the user approves, ask for a fallback bid cap, so a refusal of step 2 can be fixed on the spot instead of leaving an orphan campaign.
 7. **Order.** create_campaign → create_adsquad (with the new `campaign_id`) → create_creative → create_ad (with the new `ad_squad_id` and `creative_id`). Show all four, run them only after the user says yes, and report each new id.
-8. **If a step is refused,** stop there. Report what was created (it is paused, so it spends nothing), quote the error, and offer to fix that body and retry the step. This connection has no delete action, so anything left over is removed by the user in Snapchat Ads Manager.
+8. **If a step is refused,** stop there. Report what was created (it is paused, so it spends nothing), quote the error, and offer to fix that body and retry the step. The delete actions are off until an owner, admin or operator switches them on, and this skill doesn't use them, so the user removes anything left over in Snapchat Ads Manager.
 
 ## Changes this skill can run
 

@@ -100,7 +100,8 @@
         ],
         "gender": "GENDER_UNLIMITED"
       },
-      "call_to_action": "SIGN_UP, the CTA of the ad that spent the most"
+      "call_to_action": "SIGN_UP, the CTA of the ad that spent the most",
+      "call_to_action_id": "7300000000000000555, the dynamic CTA of the sign-up ad \"Clinic | Online intake forms\"; a new Smart+ ad needs one"
     },
     "control_ad": {
       "ad": "Testimonial | Salon owner books from bed",
@@ -116,17 +117,19 @@
   },
   "build": {
     "objective": {
-      "objective_type": "CONVERSIONS",
+      "objective_type": "WEB_CONVERSIONS",
+      "campaign_type": "Smart+, because TikTok takes no new manual sign-up campaigns from 1 January 2027",
+      "sales_destination": "WEBSITE",
       "optimization_goal": "CONVERT",
       "pixel_id": "7300000000000000011",
       "optimization_event": "ON_WEB_REGISTER",
       "billing_event": "OCPM",
       "why": "The goal is sign-ups. Pixel 7300000000000000011 sits on 4 ad groups and has recorded 904 conversions in the account's life, and you confirmed the sign-up event (Complete Registration) in Events Manager, so the campaign optimizes for sign-ups, not clicks.",
-      "untested": "The CONVERSIONS create shape is untested until its first real create; if TikTok returns an error, it is read back to you word for word."
+      "untested": "TikTok has to allow this ad account for Smart+ campaigns, and no read call shows whether it does. The Smart+ create is untested here until its first real run; if TikTok returns an error, it is read back to you word for word."
     },
     "structure": {
       "campaigns": 1,
-      "campaign_budget_mode": "BUDGET_MODE_INFINITE",
+      "campaign_budget": "none: budget_optimize_on is false, so the budget sits on the ad group",
       "ad_groups": 1,
       "why": "One broad ad group: no second audience was named, and TikTok finds buyers through the creative. \"US | Salon owners 25-54 | Broad\" already reaches salon owners; the new campaign differs by message (deposits) and landing page."
     },
@@ -204,8 +207,8 @@
       }
     ],
     "caption_note": "The five ads alternate between the two videos above. Neither shows deposits, so add two or three new videos built on the hooks below. The control caption \"My clients book themselves now, even at midnight.\" stays as the baseline.",
-    "call_to_action": "SIGN_UP",
-    "call_to_action_why": "SIGN_UP matches the goal (sign-ups) and is the CTA of the account's best ad.",
+    "call_to_action": "dynamic, with SIGN_UP as the wording to look for",
+    "call_to_action_why": "SIGN_UP matches the goal (sign-ups) and is the CTA of the account's best ad. A Smart+ ad takes only a dynamic CTA, so TikTok picks the wording from the group behind id 7300000000000000555. Check in TikTok Ads Manager that \"Sign up\" is in it.",
     "video_hooks": [
       {
         "angle": "pain",
@@ -231,23 +234,25 @@
           "brand_id": 1,
           "account_id": "7000000000000000001",
           "advertiser_id": "7000000000000000001",
-          "action": "campaign_create",
-          "campaign_name": "Example Booking Software | CONVERSIONS | US | 2026-10",
-          "objective_type": "CONVERSIONS",
-          "budget_mode": "BUDGET_MODE_INFINITE"
+          "action": "smart_plus_campaign_create",
+          "campaign_name": "Example Booking Software | Sign-ups | US | 2026-10",
+          "objective_type": "WEB_CONVERSIONS",
+          "sales_destination": "WEBSITE",
+          "budget_optimize_on": false
         }
       },
       {
         "step": 2,
         "tool": "execute_action",
         "status": "not run",
+        "note": "The start time is in UTC: midnight on 2026-10-29 in America/New_York.",
         "body": {
           "platform": "tiktok-ads",
           "workspace_id": 1,
           "brand_id": 1,
           "account_id": "7000000000000000001",
           "advertiser_id": "7000000000000000001",
-          "action": "adgroup_create",
+          "action": "smart_plus_adgroup_create",
           "campaign_id": "<FROM CAMPAIGN_CREATE>",
           "adgroup_name": "US | Salon and spa owners 25-54 | Sign-ups",
           "promotion_type": "WEBSITE",
@@ -255,24 +260,27 @@
           "placements": [
             "PLACEMENT_TIKTOK"
           ],
-          "location_ids": [
-            "6252001"
-          ],
-          "age_groups": [
-            "AGE_25_34",
-            "AGE_35_44",
-            "AGE_45_54"
-          ],
-          "gender": "GENDER_UNLIMITED",
-          "budget_mode": "BUDGET_MODE_DAY",
+          "targeting_optimization_mode": "MANUAL",
+          "targeting_spec": {
+            "location_ids": [
+              "6252001"
+            ],
+            "age_groups": [
+              "AGE_25_34",
+              "AGE_35_44",
+              "AGE_45_54"
+            ],
+            "gender": "GENDER_UNLIMITED"
+          },
+          "budget_mode": "BUDGET_MODE_DYNAMIC_DAILY_BUDGET",
           "budget": 300,
           "schedule_type": "SCHEDULE_FROM_NOW",
+          "schedule_start_time": "2026-10-29 04:00:00",
           "optimization_goal": "CONVERT",
           "pixel_id": "7300000000000000011",
           "optimization_event": "ON_WEB_REGISTER",
           "billing_event": "OCPM",
-          "bid_type": "BID_TYPE_NO_BID",
-          "pacing": "PACING_MODE_SMOOTH"
+          "bid_type": "BID_TYPE_NO_BID"
         }
       },
       {
@@ -285,80 +293,219 @@
           "brand_id": 1,
           "account_id": "7000000000000000001",
           "advertiser_id": "7000000000000000001",
-          "action": "ad_create",
+          "action": "smart_plus_ad_create",
           "adgroup_id": "<FROM ADGROUP_CREATE>",
-          "creatives": [
+          "ad_name": "Example Booking Software | pain | v1",
+          "creative_list": [
             {
-              "ad_name": "Example Booking Software | pain | v1",
-              "ad_format": "SINGLE_VIDEO",
-              "ad_text": "A no-show leaves the whole slot empty. Take a deposit when clients book.",
-              "video_id": "v20000000000000000000000000000001",
-              "image_ids": [
-                "example-cover-0001"
-              ],
-              "identity_id": "5b0e7c2a-1111-4c6e-9d3f-0000000000a1",
-              "identity_type": "TT_USER",
-              "call_to_action": "SIGN_UP",
-              "landing_page_url": "https://www.example.com/features/payments/?utm_source=tiktok&utm_medium=paid&utm_id=__CAMPAIGN_ID__&utm_campaign=__CAMPAIGN_NAME__",
-              "operation_status": "DISABLE"
-            },
-            {
-              "ad_name": "Example Booking Software | outcome | v1",
-              "ad_format": "SINGLE_VIDEO",
-              "ad_text": "Every booking arrives with a deposit already paid. No more chasing.",
-              "video_id": "v20000000000000000000000000000003",
-              "image_ids": [
-                "example-cover-0003"
-              ],
-              "identity_id": "5b0e7c2a-1111-4c6e-9d3f-0000000000a1",
-              "identity_type": "TT_USER",
-              "call_to_action": "SIGN_UP",
-              "landing_page_url": "https://www.example.com/features/payments/?utm_source=tiktok&utm_medium=paid&utm_id=__CAMPAIGN_ID__&utm_campaign=__CAMPAIGN_NAME__",
-              "operation_status": "DISABLE"
-            },
-            {
-              "ad_name": "Example Booking Software | how it works | v1",
-              "ad_format": "SINGLE_VIDEO",
-              "ad_text": "Clients pick a time, pay a deposit online, and get a reminder before they come.",
-              "video_id": "v20000000000000000000000000000001",
-              "image_ids": [
-                "example-cover-0001"
-              ],
-              "identity_id": "5b0e7c2a-1111-4c6e-9d3f-0000000000a1",
-              "identity_type": "TT_USER",
-              "call_to_action": "SIGN_UP",
-              "landing_page_url": "https://www.example.com/features/payments/?utm_source=tiktok&utm_medium=paid&utm_id=__CAMPAIGN_ID__&utm_campaign=__CAMPAIGN_NAME__",
-              "operation_status": "DISABLE"
-            },
-            {
-              "ad_name": "Example Booking Software | identity | v1",
-              "ad_format": "SINGLE_VIDEO",
-              "ad_text": "Salon and spa owners: take deposits at booking, right from your booking page.",
-              "video_id": "v20000000000000000000000000000003",
-              "image_ids": [
-                "example-cover-0003"
-              ],
-              "identity_id": "5b0e7c2a-1111-4c6e-9d3f-0000000000a1",
-              "identity_type": "TT_USER",
-              "call_to_action": "SIGN_UP",
-              "landing_page_url": "https://www.example.com/features/payments/?utm_source=tiktok&utm_medium=paid&utm_id=__CAMPAIGN_ID__&utm_campaign=__CAMPAIGN_NAME__",
-              "operation_status": "DISABLE"
-            },
-            {
-              "ad_name": "Example Booking Software | curiosity | v1",
-              "ad_format": "SINGLE_VIDEO",
-              "ad_text": "What changes when every client pays something before the appointment?",
-              "video_id": "v20000000000000000000000000000001",
-              "image_ids": [
-                "example-cover-0001"
-              ],
-              "identity_id": "5b0e7c2a-1111-4c6e-9d3f-0000000000a1",
-              "identity_type": "TT_USER",
-              "call_to_action": "SIGN_UP",
-              "landing_page_url": "https://www.example.com/features/payments/?utm_source=tiktok&utm_medium=paid&utm_id=__CAMPAIGN_ID__&utm_campaign=__CAMPAIGN_NAME__",
-              "operation_status": "DISABLE"
+              "creative_info": {
+                "ad_format": "SINGLE_VIDEO",
+                "video_info": {
+                  "video_id": "v20000000000000000000000000000001"
+                },
+                "image_info": [
+                  {
+                    "web_uri": "example-cover-0001"
+                  }
+                ],
+                "identity_type": "TT_USER",
+                "identity_id": "5b0e7c2a-1111-4c6e-9d3f-0000000000a1"
+              }
             }
-          ]
+          ],
+          "ad_text_list": [
+            {
+              "ad_text": "A no-show leaves the whole slot empty. Take a deposit when clients book."
+            }
+          ],
+          "landing_page_url_list": [
+            {
+              "landing_page_url": "https://www.example.com/features/payments/?utm_source=tiktok&utm_medium=paid&utm_id=__CAMPAIGN_ID__&utm_campaign=__CAMPAIGN_NAME__"
+            }
+          ],
+          "ad_configuration": {
+            "call_to_action_id": "7300000000000000555"
+          }
+        }
+      },
+      {
+        "step": 4,
+        "tool": "execute_action",
+        "status": "not run",
+        "body": {
+          "platform": "tiktok-ads",
+          "workspace_id": 1,
+          "brand_id": 1,
+          "account_id": "7000000000000000001",
+          "advertiser_id": "7000000000000000001",
+          "action": "smart_plus_ad_create",
+          "adgroup_id": "<FROM ADGROUP_CREATE>",
+          "ad_name": "Example Booking Software | outcome | v1",
+          "creative_list": [
+            {
+              "creative_info": {
+                "ad_format": "SINGLE_VIDEO",
+                "video_info": {
+                  "video_id": "v20000000000000000000000000000003"
+                },
+                "image_info": [
+                  {
+                    "web_uri": "example-cover-0003"
+                  }
+                ],
+                "identity_type": "TT_USER",
+                "identity_id": "5b0e7c2a-1111-4c6e-9d3f-0000000000a1"
+              }
+            }
+          ],
+          "ad_text_list": [
+            {
+              "ad_text": "Every booking arrives with a deposit already paid. No more chasing."
+            }
+          ],
+          "landing_page_url_list": [
+            {
+              "landing_page_url": "https://www.example.com/features/payments/?utm_source=tiktok&utm_medium=paid&utm_id=__CAMPAIGN_ID__&utm_campaign=__CAMPAIGN_NAME__"
+            }
+          ],
+          "ad_configuration": {
+            "call_to_action_id": "7300000000000000555"
+          }
+        }
+      },
+      {
+        "step": 5,
+        "tool": "execute_action",
+        "status": "not run",
+        "body": {
+          "platform": "tiktok-ads",
+          "workspace_id": 1,
+          "brand_id": 1,
+          "account_id": "7000000000000000001",
+          "advertiser_id": "7000000000000000001",
+          "action": "smart_plus_ad_create",
+          "adgroup_id": "<FROM ADGROUP_CREATE>",
+          "ad_name": "Example Booking Software | how it works | v1",
+          "creative_list": [
+            {
+              "creative_info": {
+                "ad_format": "SINGLE_VIDEO",
+                "video_info": {
+                  "video_id": "v20000000000000000000000000000001"
+                },
+                "image_info": [
+                  {
+                    "web_uri": "example-cover-0001"
+                  }
+                ],
+                "identity_type": "TT_USER",
+                "identity_id": "5b0e7c2a-1111-4c6e-9d3f-0000000000a1"
+              }
+            }
+          ],
+          "ad_text_list": [
+            {
+              "ad_text": "Clients pick a time, pay a deposit online, and get a reminder before they come."
+            }
+          ],
+          "landing_page_url_list": [
+            {
+              "landing_page_url": "https://www.example.com/features/payments/?utm_source=tiktok&utm_medium=paid&utm_id=__CAMPAIGN_ID__&utm_campaign=__CAMPAIGN_NAME__"
+            }
+          ],
+          "ad_configuration": {
+            "call_to_action_id": "7300000000000000555"
+          }
+        }
+      },
+      {
+        "step": 6,
+        "tool": "execute_action",
+        "status": "not run",
+        "body": {
+          "platform": "tiktok-ads",
+          "workspace_id": 1,
+          "brand_id": 1,
+          "account_id": "7000000000000000001",
+          "advertiser_id": "7000000000000000001",
+          "action": "smart_plus_ad_create",
+          "adgroup_id": "<FROM ADGROUP_CREATE>",
+          "ad_name": "Example Booking Software | identity | v1",
+          "creative_list": [
+            {
+              "creative_info": {
+                "ad_format": "SINGLE_VIDEO",
+                "video_info": {
+                  "video_id": "v20000000000000000000000000000003"
+                },
+                "image_info": [
+                  {
+                    "web_uri": "example-cover-0003"
+                  }
+                ],
+                "identity_type": "TT_USER",
+                "identity_id": "5b0e7c2a-1111-4c6e-9d3f-0000000000a1"
+              }
+            }
+          ],
+          "ad_text_list": [
+            {
+              "ad_text": "Salon and spa owners: take deposits at booking, right from your booking page."
+            }
+          ],
+          "landing_page_url_list": [
+            {
+              "landing_page_url": "https://www.example.com/features/payments/?utm_source=tiktok&utm_medium=paid&utm_id=__CAMPAIGN_ID__&utm_campaign=__CAMPAIGN_NAME__"
+            }
+          ],
+          "ad_configuration": {
+            "call_to_action_id": "7300000000000000555"
+          }
+        }
+      },
+      {
+        "step": 7,
+        "tool": "execute_action",
+        "status": "not run",
+        "body": {
+          "platform": "tiktok-ads",
+          "workspace_id": 1,
+          "brand_id": 1,
+          "account_id": "7000000000000000001",
+          "advertiser_id": "7000000000000000001",
+          "action": "smart_plus_ad_create",
+          "adgroup_id": "<FROM ADGROUP_CREATE>",
+          "ad_name": "Example Booking Software | curiosity | v1",
+          "creative_list": [
+            {
+              "creative_info": {
+                "ad_format": "SINGLE_VIDEO",
+                "video_info": {
+                  "video_id": "v20000000000000000000000000000001"
+                },
+                "image_info": [
+                  {
+                    "web_uri": "example-cover-0001"
+                  }
+                ],
+                "identity_type": "TT_USER",
+                "identity_id": "5b0e7c2a-1111-4c6e-9d3f-0000000000a1"
+              }
+            }
+          ],
+          "ad_text_list": [
+            {
+              "ad_text": "What changes when every client pays something before the appointment?"
+            }
+          ],
+          "landing_page_url_list": [
+            {
+              "landing_page_url": "https://www.example.com/features/payments/?utm_source=tiktok&utm_medium=paid&utm_id=__CAMPAIGN_ID__&utm_campaign=__CAMPAIGN_NAME__"
+            }
+          ],
+          "ad_configuration": {
+            "call_to_action_id": "7300000000000000555"
+          }
         }
       }
     ],
@@ -582,6 +729,7 @@
     "replacement_first": {
       "for_ad": "Barber | Chair always full",
       "why": "never pause the last delivering ad in an ad group",
+      "until": "This works until 31 December 2026. From 1 January 2027 TikTok takes no new ads in a manual sign-up campaign, so these two would go into a Smart+ campaign instead.",
       "video": "v20000000000000000000000000000001, the account's best video by 2-second view rate; a new barber video built on the hooks would be better",
       "payload": {
         "tool": "execute_action",
@@ -744,20 +892,20 @@
   "unknowns": [
     "Whether any of these ads is a Spark Ad: every ad returns a tiktok_item_id, which doesn't prove it either way. Ask if it matters for the replacement ads.",
     "Whether the new campaign and the salon ad group compete for the same people: no read call shows audience overlap. Watch the salon ad group's cost per sign-up after launch.",
-    "Whether TikTok accepts the CONVERSIONS create shape: it is untested until the first real create."
+    "Whether TikTok allows this ad account to create Smart+ campaigns: no read call shows it. The answer to build step 1 will."
   ],
   "actions_offered_after_confirmation": [
     {
-      "action": "campaign_create",
+      "action": "smart_plus_campaign_create",
       "payload": "build step 1"
     },
     {
-      "action": "adgroup_create",
+      "action": "smart_plus_adgroup_create",
       "payload": "build step 2"
     },
     {
-      "action": "ad_create",
-      "payload": "build step 3"
+      "action": "smart_plus_ad_create",
+      "payload": "build steps 3 to 7, one call per ad"
     },
     {
       "action": "ad_create",

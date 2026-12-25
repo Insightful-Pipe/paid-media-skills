@@ -197,7 +197,7 @@
         "status": "paused",
         "bidding_config": {
           "strategy": "fixed_bid",
-          "max_bid_micros": 10000000,
+          "max_bid_micros": 10000,
           "billing_event_type": "impression",
           "custom_audience_bid_multipliers": []
         },

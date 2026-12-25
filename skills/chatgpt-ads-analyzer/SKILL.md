@@ -28,7 +28,7 @@ Every call goes through `query_data` with `platform="openai-ads"`, and every bod
 - **Always send `"includes": ["zero_impression_items"]` on insights.** Without it, an account or entity with no impressions comes back as an empty list. With it, you get a row of zeros, so "no delivery" can't be mistaken for "the call failed".
 - **One call per level.** `get_ad_account_insights` with `aggregation_level` set to `campaign`, `ad_group` or `ad` returns every entity at that level in one call. Field names must carry the same prefix as the level (`campaign.spend`, `ad.ctr`).
 - **The entity id is inside the row `id`.** Rows look like `start=...:end=...:entity_id=cmpn_...:plan=...`. Parse the value after `entity_id=` and join it to the names from `get_campaigns`, `get_ad_groups` or `get_ads`.
-- **Units:** insights `spend` and `cpc` are in account currency. Budgets and bids are in micros (divide by 1,000,000). Sanity check: spend should be close to clicks × CPC on a click-billed campaign. If it is a million times larger, the value is in micros; divide it and say so.
+- **Units:** insights `spend` and `cpc` are in account currency. Budgets and bids are in micros (divide by 1,000,000). A bid with billing event `impression` is the price of one impression, so show it × 1,000 as the max CPM: `10000` is $0.01 per impression, a $10 max CPM. Sanity check: spend should be close to clicks × CPC on a click-billed campaign. If it is a million times larger, the value is in micros; divide it and say so.
 - **Conversions are separate.** `get_conversion_insights` takes a nested `body`, its `aggregation_level` must be `campaign`, `ad_group` or `ad` (not the account), and `entity_ids` is required. For account totals, add up the campaign rows.
 - **Rate limits:** when a call is refused with `rate_limit_exceeded`, wait `retry_after` seconds and try again.
 
@@ -59,7 +59,7 @@ Run the totals call twice: once for the window, once for the 30 days before it.
 | Campaigns | count by `status` (active, paused, archived) |
 | Period change | report the change in impressions, clicks, spend, CTR, CPC and CPM. Flag any move over 20% in spend, CTR or CPC, with the campaign that drove it (area 2) |
 
-**No delivery.** If impressions are 0 in both periods, say so plainly, mark areas 2, 4, 8 and 9 **not graded**, and still run the setup checks in areas 3, 5, 6 and 7. They don't need spend, and they explain why nothing runs. Run the spend-to-date call from area 9 as well. If it shows 0 impressions for every campaign, the account has **never delivered**: say that in the report's first line. Show the campaign table with settings only (name, status, objective, bidding type, lifetime cap, conversion settings, ad groups, ads), leave out the all-zero metric columns, and skip the checks that need delivery (weak CTR, weak ad, CPA, pacing).
+**No delivery.** If impressions are 0 in both periods, say so plainly, mark areas 2, 4, 8 and 9 **not graded**, and still run the setup checks in areas 3, 5, 6 and 7. They don't need spend, and they explain why nothing runs. Run the spend-to-date call from area 9 as well. If it shows 0 impressions for every campaign, the account has **never delivered**: say that in the report's first line. Show the campaign table with settings only (name, status, objective, bidding type, budget, conversion settings, ad groups, ads), leave out the all-zero metric columns, and skip the checks that need delivery (weak CTR, weak ad, CPA, pacing).
 
 ### 2. Campaign performance
 
@@ -67,7 +67,7 @@ Run the totals call twice: once for the window, once for the 30 days before it.
 {"action": "get_ad_account_insights", "aggregation_level": "campaign", "includes": ["zero_impression_items"], "time_ranges": [{"type": "date_range", "since": "<SINCE>", "until": "<UNTIL>"}], "time_granularity": "none", "fields": ["campaign.impressions", "campaign.clicks", "campaign.spend", "campaign.ctr", "campaign.cpc", "campaign.cpm"]}
 ```
 
-Build one row per campaign: name, status, `objective`, `bidding_type`, lifetime cap, impressions, clicks, spend, CTR, CPC, CPM, plus conversions and CPA from area 4. Sort by spend, highest first.
+Build one row per campaign: name, status, `objective`, `bidding_type`, budget (daily or lifetime), impressions, clicks, spend, CTR, CPC, CPM, plus conversions and CPA from area 4. Sort by spend, highest first.
 
 | Check | Result |
 |---|---|
@@ -97,7 +97,7 @@ Call `get_ad_groups` once per campaign, and `get_ads` once per ad group.
 | Nothing to serve | warn when a campaign has no ad group, or an ad group has no ad |
 | Review | fail when an ad in an active ad group is `rejected` and the group has no other `approved` ad; warn on any `rejected` ad; list ads still `in_review` |
 | Weak ad | warn when an ad with 1,000+ impressions has a CTR under half its ad group's CTR |
-| Bids | show each ad group's `bidding_config` (`strategy`, `max_bid_micros` ÷ 1,000,000, billing event) next to its actual CPC |
+| Bids | show each ad group's `bidding_config`: `strategy`, billing event and bid. For `click`, `max_bid_micros` ÷ 1,000,000 next to its actual CPC. For `impression`, `max_bid_micros` ÷ 1,000 as the max CPM next to its actual CPM |
 | Context hints | list each ad group's `context_hints`. They steer which conversations the ad can show in, so compare them with the ad groups that deliver best |
 
 ### 4. Conversions
@@ -110,7 +110,7 @@ Call `get_ad_groups` once per campaign, and `get_ads` once per ad group.
 ```
 Pass every campaign id (or ad group id) in one `entity_ids` list.
 
-- `conversions` equals `click_through_conversions`. Show `view_through_conversions` in their own column and never add them to the total.
+- Since 30 September 2026, `conversions` is the total of click-through and view-through conversions. Show `view_through_conversions` in their own column, as part of the total, and never add them on top.
 - **CPA** = spend ÷ conversions. **ROAS** = `order_created_attributed_sales` ÷ spend, only when the sales currency matches the account currency.
 - Fail when CPA is more than 1.5× the target (or the account average, when there's no target) on a campaign above the 30-conversion floor. Warn above 1.2×.
 - Conversion rate = conversions ÷ clicks, only above 100 clicks.
@@ -189,13 +189,13 @@ WHERE segments.date BETWEEN '<SINCE>' AND '<UNTIL>'
 Add up the rows. Then put the two channels side by side: spend, share of combined spend, impressions, clicks, CTR, CPC, CPM, conversions, conversion rate, CPA and ROAS.
 
 - Call a winner on a metric only when both sides clear that metric's volume floor. Otherwise write "too little data to call".
-- State the attribution gap: ChatGPT Ads counts click-through conversions in each event setting's window (often 30 days), while Google counts by each conversion action's own settings. The two CPAs are close, but never identical, measures.
+- State the attribution gap: ChatGPT Ads counts conversions after a click (30 days by default) and after a view (1 day by default), while Google counts by each conversion action's own settings. The two CPAs are close, but never identical, measures.
 - If the currencies differ, say so and don't compare money.
 - Never pair two different businesses' accounts.
 
 ### 9. Budget and spend pacing
 
-ChatGPT Ads campaigns have a lifetime cap (`budget.lifetime_spend_limit_micros`), not a daily budget. Spend to date and the recent run rate come from two calls:
+A ChatGPT Ads campaign has a daily budget (`budget.daily_spend_limit_micros`) or a lifetime cap (`budget.lifetime_spend_limit_micros`), never both. For a daily budget, compare the run rate with the budget and warn "underpacing" under 70%. The cap, runway and at-the-cap checks below are for lifetime caps. Spend to date and the recent run rate come from two calls:
 
 ```json
 {"action": "get_ad_account_insights", "aggregation_level": "campaign", "includes": ["zero_impression_items"], "time_ranges": [{"type": "date_range", "since": "<FIRST_CAMPAIGN_DATE>", "until": "<UNTIL>"}], "time_granularity": "none", "fields": ["campaign.spend", "campaign.impressions"]}
@@ -213,7 +213,7 @@ For each **active** campaign:
 - **Without an `end_time`:** warn when the runway is 3 days or less.
 - **At the cap:** warn when spend to date is 100% or more of the cap; the campaign has stopped delivering. Raising its cap starts it spending again, so the fix is the user's call (see below).
 
-Paused and archived campaigns aren't paced. List them with their cap and spend to date, so the user knows what each one would do if it went live.
+Paused and archived campaigns aren't paced. List them with their budget and spend to date, so the user knows what each one would do if it went live.
 
 ## Ranking the findings
 
@@ -240,9 +240,9 @@ Only after the user says yes to the exact change. Show the full payload first, t
 
 | Change | Action | Notes |
 |---|---|---|
-| Raise or lower a lifetime cap | `update_campaign` with `campaign_id` and `body.budget.lifetime_spend_limit_micros` | Micros of the account currency, at least 1,000,000. Show the old cap, the new cap and the runway it buys. On an active campaign that has hit its cap, say in the confirmation that a raise makes it spend again. |
+| Raise or lower a budget | `update_campaign` with `campaign_id` and `body.budget.daily_spend_limit_micros` or `body.budget.lifetime_spend_limit_micros`, whichever the campaign uses | Micros of the account currency, at least 1,000,000. Show the old amount, the new amount and, for a cap, the runway it buys. On an active campaign that has hit its cap, say in the confirmation that a raise makes it spend again. |
 | Pause a campaign | `update_campaign` with `body.status: "paused"` | For a campaign failing area 2 or 4. |
-| Change an ad group's max bid | `update_ad_group` with `ad_group_id` and a complete `body.bidding_config` (`billing_event_type` and `max_bid_micros`) | A partial `bidding_config` is rejected. |
+| Change an ad group's max bid | `update_ad_group` with `ad_group_id` and a complete `body.bidding_config` (`billing_event_type` and `max_bid_micros`) | A partial `bidding_config` is rejected. OpenAI deprecates the maximum bid for click and conversion bidding on 1 January 2027, so offer this for impression ad groups only. Their bid is the price of one impression: max CPM ÷ 1,000 × 1,000,000, so a $10 max CPM is `10000`. Show the old and the new max CPM next to the micros before you ask for the yes. |
 | Pause an ad | `update_ad` with `ad_id` and `body.status: "paused"` | For a weak or rejected ad. |
 
 - Never send `status: "active"`, even when asked. Setting a campaign, ad group or ad live starts spending, so the user does it in ChatGPT Ads Manager.

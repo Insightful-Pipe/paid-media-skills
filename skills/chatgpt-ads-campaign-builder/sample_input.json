@@ -1,6 +1,6 @@
 {
   "note": "Example data: an invented online booking software company with invented accounts, not a real business. Every number in expected_output.json follows from this input. Nothing was created: every write is a drafted payload marked not run.",
-  "request": "Hey Claude, I just added the \"chatgpt-ads-campaign-builder\" skill. Build a ChatGPT Ads campaign for https://example.com/industries/salons in the US and Canada, bidding on sign-ups, with a $2,000 lifetime cap and a $45 target cost per sign-up. Use the square image at https://www.example.com/images/ads/salon-booking-square-1200.png, use our existing sign-up tracking, make an audience from the customer list I attached (2,400 emails) so we can exclude current customers, and add a salon demo request lead form. Write the ad copy too. Draft everything; don't create anything yet.",
+  "request": "Hey Claude, I just added the \"chatgpt-ads-campaign-builder\" skill. Build a ChatGPT Ads campaign for https://example.com/industries/salons in the US and Canada, bidding on sign-ups, with a $100 daily budget. Use the square image at https://www.example.com/images/ads/salon-booking-square-1200.png, use our existing sign-up tracking, make an audience from the customer list I attached (2,400 emails) so we can exclude current customers, and add a salon demo request lead form. Write the ad copy too. Draft everything; don't create anything yet.",
   "account": {
     "name": "Example Booking Software",
     "ad_account_id": "adacct_ex1000000001",
@@ -19,8 +19,7 @@
     ],
     "goal": "conversions",
     "conversion_that_matters": "sign-ups",
-    "lifetime_cap_usd": 2000,
-    "target_cpa_usd": 45.0,
+    "daily_budget_usd": 100,
     "image_url": "https://www.example.com/images/ads/salon-booking-square-1200.png",
     "customer_list": {
       "rows": 2400,

@@ -26,7 +26,7 @@ Hey Claude, I just added the "chatgpt-ads-analyzer" skill. Review my custom audi
 Hey Claude, I just added the "chatgpt-ads-analyzer" skill. Compare my ChatGPT Ads with my Google Search Ads for last month.
 
 **Budget pacing**
-Hey Claude, I just added the "chatgpt-ads-analyzer" skill. Are my ChatGPT campaigns on pace with their lifetime budgets?
+Hey Claude, I just added the "chatgpt-ads-analyzer" skill. Are my ChatGPT campaigns on pace with their budgets?
 
 ## What you get
 
@@ -38,9 +38,9 @@ Hey Claude, I just added the "chatgpt-ads-analyzer" skill. Are my ChatGPT campai
 ## What it can change for you
 
 With your yes on the exact change, it can:
-- raise or lower a campaign's lifetime budget
+- raise or lower a campaign's daily or lifetime budget
 - pause a campaign or an ad
-- change an ad group's max bid
+- change the max bid on an impression ad group
 
 It never switches a campaign, ad group or ad on, and it never archives, because archiving deletes for good. If a campaign has hit its lifetime budget, it tells you before you confirm that raising the budget makes it spend again.
 

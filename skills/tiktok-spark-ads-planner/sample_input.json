@@ -24,7 +24,8 @@
     "tiktok-ads": {
       "advertiser_id": "7000000000000000042",
       "name": "Lumen and Wick (TikTok ad account)",
-      "currency": "USD"
+      "currency": "USD",
+      "display_timezone": "America/New_York"
     }
   },
   "data_pulled": {
@@ -281,6 +282,7 @@
         "identity_type": "TT_USER",
         "identity_id": "a1b2c3d4-0000-4000-8000-00000000c0de",
         "tiktok_item_id": "7430000000000001007",
+        "call_to_action_id": "7300000000000000888",
         "dark_post_status": "OFF",
         "operation_status": "ENABLE"
       },
@@ -292,6 +294,7 @@
         "identity_type": "TT_USER",
         "identity_id": "a1b2c3d4-0000-4000-8000-00000000c0de",
         "tiktok_item_id": "7430000000000001003",
+        "call_to_action_id": "7300000000000000888",
         "dark_post_status": "OFF",
         "operation_status": "DISABLE"
       },
@@ -303,6 +306,7 @@
         "identity_type": "TT_USER",
         "identity_id": "a1b2c3d4-0000-4000-8000-00000000c0de",
         "tiktok_item_id": "7430000000000099001",
+        "call_to_action_id": "7300000000000000888",
         "dark_post_status": "ON",
         "operation_status": "ENABLE"
       }
@@ -324,6 +328,7 @@
         "adgroup_id": "1800000000000002001",
         "adgroup_name": "Purchases | US 25-44 | broad",
         "campaign_id": "1800000000000000101",
+        "budget_mode": "BUDGET_MODE_DAY",
         "optimization_goal": "CONVERT",
         "optimization_event": "SHOPPING",
         "pixel_id": "7000000000000000777",
@@ -342,6 +347,7 @@
         "adgroup_id": "1800000000000002002",
         "adgroup_name": "Purchases | US 25-44 | candle interests",
         "campaign_id": "1800000000000000101",
+        "budget_mode": "BUDGET_MODE_DAY",
         "optimization_goal": "CONVERT",
         "optimization_event": "SHOPPING",
         "pixel_id": "7000000000000000777",
@@ -360,6 +366,7 @@
         "adgroup_id": "1800000000000002003",
         "adgroup_name": "Traffic | blog",
         "campaign_id": "1800000000000000102",
+        "budget_mode": "BUDGET_MODE_DAY",
         "optimization_goal": "CLICK",
         "optimization_event": null,
         "pixel_id": null,
@@ -376,13 +383,17 @@
       {
         "campaign_id": "1800000000000000101",
         "campaign_name": "Prospecting | Purchases",
-        "objective_type": "CONVERSIONS",
+        "objective_type": "WEB_CONVERSIONS",
+        "campaign_automation_type": "UPGRADED_SMART_PLUS",
+        "budget_optimize_on": false,
         "operation_status": "ENABLE"
       },
       {
         "campaign_id": "1800000000000000102",
         "campaign_name": "Blog traffic",
         "objective_type": "TRAFFIC",
+        "campaign_automation_type": "MANUAL",
+        "budget_optimize_on": false,
         "operation_status": "ENABLE"
       }
     ],

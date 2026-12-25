@@ -8,7 +8,7 @@
     "date": "2026-10-28",
     "access_level": "full",
     "access_note": "full: every write is granted, so no payload is blocked by the connection",
-    "brief": "US and Canada, conversions (sign-ups), $2,000 lifetime cap, $45.00 target CPA, landing page https://example.com/industries/salons",
+    "brief": "US and Canada, conversions (sign-ups), $100 daily budget, landing page https://example.com/industries/salons",
     "created": "nothing: every payload below is marked not run"
   },
   "preflight": [
@@ -34,7 +34,7 @@
       "check": "4. Bid anchor",
       "result": "pass",
       "key_number": "2026-09-28 to 2026-10-27: $4,812.40 spend, 80,200 impressions, 2,238 clicks, CTR 2.79%, CPC $2.15, CPM $60.00",
-      "changes_in_plan": "Your $45.00 target cost per sign-up at the account's $2.15 CPC needs about 1 sign-up per 20.9 clicks (4.8% of clicks). The bid stays yours; this is context, not a change."
+      "changes_in_plan": "At the account's $2.15 CPC your $100.00 daily budget buys about 46 clicks a day. The budget stays yours; this is context, not a change."
     },
     {
       "check": "5. Measurement",
@@ -65,8 +65,8 @@
         "name": "Account sign-ups",
         "event_type": "registration_completed"
       },
-      "lifetime_cap": "$2,000",
-      "lifetime_spend_limit_micros": 2000000000,
+      "daily_budget": "$100",
+      "daily_spend_limit_micros": 100000000,
       "locations": [
         {
           "name": "United States",
@@ -97,8 +97,7 @@
         ],
         "hint_count": 7,
         "billing_event_type": "click",
-        "max_bid": "$45.00 target CPA",
-        "max_bid_micros": 45000000,
+        "strategy": "maximize_conversions",
         "payload_step": 3,
         "ads": [
           {
@@ -157,8 +156,7 @@
         ],
         "hint_count": 6,
         "billing_event_type": "click",
-        "max_bid": "$45.00 target CPA",
-        "max_bid_micros": 45000000,
+        "strategy": "maximize_conversions",
         "payload_step": 4,
         "ads": [
           {
@@ -214,7 +212,7 @@
     "result": "drafted",
     "existing": "2 audiences, all test-named",
     "create": "\"Current customers (exclusion list)\" with 2,400 hashed emails (steps 11 and 12)",
-    "attach": "The API documents no audience field on campaigns or ad groups. Add it to the campaign as an exclusion in OpenAI Ads Manager."
+    "attach": "Once the audience is ready, exclude it on the campaign (targeting.excluded_custom_audiences) if update_campaign lists that field, or add it as an exclusion in OpenAI Ads Manager."
   },
   "lead_form": {
     "result": "drafted",
@@ -283,7 +281,7 @@
         "action": "create_campaign",
         "name": "Salon booking | US, CA | Conversions | 2026-10 | 2",
         "budget": {
-          "lifetime_spend_limit_micros": 2000000000
+          "daily_spend_limit_micros": 100000000
         },
         "bidding_type": "conversions",
         "conversion_event_setting_ids": [
@@ -315,6 +313,7 @@
         "brand_id": 1,
         "ad_account_id": "adacct_ex1000000001",
         "action": "create_ad_group",
+        "idempotency_key": "salon-online-booking-2026-10-28",
         "campaign_id": "<FROM step 2: campaign id>",
         "name": "Salon online booking",
         "context_hints": [
@@ -328,7 +327,7 @@
         ],
         "bidding_config": {
           "billing_event_type": "click",
-          "max_bid_micros": 45000000
+          "strategy": "maximize_conversions"
         }
       }
     },
@@ -344,6 +343,7 @@
         "brand_id": 1,
         "ad_account_id": "adacct_ex1000000001",
         "action": "create_ad_group",
+        "idempotency_key": "salon-no-shows-2026-10-28",
         "campaign_id": "<FROM step 2: campaign id>",
         "name": "Salon no-shows",
         "context_hints": [
@@ -356,7 +356,7 @@
         ],
         "bidding_config": {
           "billing_event_type": "click",
-          "max_bid_micros": 45000000
+          "strategy": "maximize_conversions"
         }
       }
     },
@@ -628,7 +628,7 @@
     "Going live is a separate yes: update_campaign, update_ad_group and update_ad with status active, only when you say to start spending."
   ],
   "open_questions": [
-    "Is $45.00 the target cost per sign-up you want? At the account's $2.15 CPC it needs about 1 sign-up per 20.9 clicks.",
+    "Is $100.00 a day the budget you want? OpenAI can spend up to twice that in one day, and at most seven times that in a week.",
     "The paused campaign \"salon booking | us, ca | conversions | 2026-10\" has no ad groups. Was it an earlier draft of this one? This skill leaves it alone; rename or remove it in Ads Manager if it should go.",
     "Who should receive the demo requests from the lead form?",
     "Do you want the 2 paused test campaigns cleaned up in Ads Manager? This skill leaves them alone."

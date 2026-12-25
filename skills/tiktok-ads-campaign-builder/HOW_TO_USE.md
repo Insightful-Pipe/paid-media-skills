@@ -6,6 +6,7 @@ Hey Claude, I just added the "tiktok-ads-campaign-builder" skill. Build a TikTok
 
 - **The InsightfulPipe MCP connected to Claude, with your TikTok Ads account added.** The skill reads the account itself; you don't need to export anything.
 - **A short brief:** what you sell, who buys it, the landing page, the goal, the daily budget and the countries.
+- **For sign-ups, sales, leads or app installs: Smart+ campaigns on your ad account.** TikTok takes no new manual campaigns for these goals from 1 January 2027, and it has to allow Smart+ for your account. Ask your TikTok representative. Visits, video views and reach need nothing extra.
 - **Facts the ads may use,** such as offers, numbers or reviews. Without them, captions only say what your brief and your past ads already say.
 - **A target cost per result,** if you have one. Without it, the skill uses your own 30-day average.
 

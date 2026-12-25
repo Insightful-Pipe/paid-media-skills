@@ -480,7 +480,8 @@
         "ad_group": "Reminder feature awareness",
         "status": "paused",
         "bid_strategy": "fixed_bid",
-        "max_bid_usd": 10.0,
+        "max_bid_usd": 0.01,
+        "max_cpm_usd": 10.0,
         "billing_event": "impression",
         "actual_cpc_usd": 0.0,
         "impressions": 0,
@@ -559,7 +560,7 @@
       "click_through_total": 214,
       "view_through_total": 51,
       "order_created_sales_usd": 26880.0,
-      "note": "Conversions are click-through; view-through is shown apart and never added. CPA is graded against your targets, per event."
+      "note": "Conversions include clicks and views. The view-through part is shown apart, not added again. CPA is graded against your targets, per event."
     },
     "pixels": [
       {
@@ -745,12 +746,12 @@
       },
       "notes": [
         "Both sides count paid plans plus demo requests as conversions.",
-        "ChatGPT Ads counts click-through conversions in each event setting's 30-day window; Google counts by each conversion action's own settings. The two CPAs are close, not identical, measures.",
+        "ChatGPT Ads counts conversions after a click (30 days) and after a view (1 day); Google counts by each conversion action's own settings. The two CPAs are close, not identical, measures.",
         "The ChatGPT side includes Clinics | Paid plans | US: $2,145.00 of spend with 0 conversions recorded, because its source sends no events (area 5)."
       ]
     },
     "pacing": {
-      "note": "Lifetime caps only. Projections are estimates at the last 7 days' average daily spend.",
+      "note": "These campaigns all use lifetime caps. Projections are estimates at the last 7 days' average daily spend.",
       "spend_to_date_range": "2026-08-20 to 2026-10-27",
       "run_rate_range": "2026-10-21 to 2026-10-27",
       "rows": [
