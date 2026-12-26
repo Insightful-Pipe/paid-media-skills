@@ -6,7 +6,7 @@ Hey Claude, I just added the "tiktok-spark-ads-planner" skill. Which of our TikT
 
 - **Your goal, budget and dates:** for example online sales, $1,400 over 14 days from November 2.
 - **Your posts.** With TikTok Pages and TikTok Ads connected through the InsightfulPipe MCP, the skill reads your posts, the ads already running and your own cost per result itself. Without a connection, paste your post list from TikTok Studio (views, likes, comments, shares, date).
-- **A TikTok Studio export,** if you can download one. It adds the share of viewers who watched each video to the end, which TikTok Pages doesn't return.
+- **A TikTok Studio export,** if you can download one. It adds the share of viewers who watched each video to the end.
 - **Creator posts,** if any: the link, the post's numbers, the creator's usual numbers, and each Spark authorization code with the length they picked and the day they made it.
 
 ## Example requests
@@ -33,7 +33,7 @@ Hey Claude, I just added the "tiktok-spark-ads-planner" skill. Here's my TikTok 
 
 ## What it can change for you
 
-With your yes on the exact payloads, it can create the Spark campaign (only if you have no fitting one), the ad group and the ads. Sales, lead and app install campaigns are built as Smart+, which TikTok has to allow on your account. TikTok Ads creates them disabled; you review and switch them on in TikTok Ads Manager. A creator's code has to be redeemed in TikTok Ads Manager first, because the connector has no call for it.
+With your yes on the exact payloads, it can create the Spark campaign (only if you have no fitting one), the ad group and the ads. Sales, lead and app install campaigns are built as Smart+, which TikTok has to allow on your account. TikTok Ads creates them disabled; you review and switch them on in TikTok Ads Manager. A creator's code is redeemed in TikTok Ads Manager first.
 
 ## Tips
 
