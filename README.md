@@ -6,6 +6,8 @@ Most of these skills also work from reports you export and paste in, with no acc
 
 Part of the free [InsightfulPipe marketing skills library](https://github.com/Insightful-Pipe/marketing-skills). Skills with a **Page** link have a page with a sample run at [insightfulpipe.com](https://insightfulpipe.com/marketing-claude-skills); newer ones get theirs soon.
 
+If these skills save you time, [star the full library on GitHub](https://github.com/Insightful-Pipe/marketing-skills) so other marketers can find it.
+
 ## Install
 
 ### Claude Code
