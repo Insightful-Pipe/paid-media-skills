@@ -557,7 +557,7 @@
           "view_through": 0
         }
       ],
-      "click_through_total": 214,
+      "click_through_total": 163,
       "view_through_total": 51,
       "order_created_sales_usd": 26880.0,
       "note": "Conversions include clicks and views. The view-through part is shown apart, not added again. CPA is graded against your targets, per event."
